@@ -3,25 +3,47 @@
 // 2. Update the issues link in Contributing section in the readme file
 // 3. Update the discussion link in config.yml file in .github/ISSUE_TEMPLATE directory
 
-= repo-template
+= ATS_01 (Teragrep SSLContextProvider for Java on Microsoft Azure)
 
 // Add a short description of your project. Tell what your project does and what it's used for.
 
-This is a template repository for Teragrep organization.
+This is ssl_01 implementation for Microsoft Azure
 
 == Features
 
+Implementation of SSL_01's SSLContextProvider. Uses Microsoft Azure KeyVault to access identity and trust materials for TLS.
+
+Trust materials are retrieved by using Microsoft Azure's system properties. See https://learn.microsoft.com/en-us/java/api/overview/azure/security-keyvault-jca-readme?view=azure-java-stable#authentication-methods[upstream documentation] for details.
 // List your project's features
 
-== Documentation
+== How to use
 
-See the official documentation on https://docs.teragrep.com[docs.teragrep.com].
+- Build this component as a .jar file by running the following command:
+----
+mvn clean package
+----
+NOTE: This will create multiple .jar files. It's recommended to use `ats_01-jar-with-dependencies.jar` in the following steps
+so that all the necessary Microsoft Azure dependencies are satisfied if your project does not already have them.
 
-== Limitations
+- Add the .jar file to your project's classpath
+- Use SSL_01's `ClassLoadedSSLContextProvider` object to load the implementation using a fully qualified class name: `com.teragrep.ats_01.AzureSSLContextProvider`
+- Use the instantiated object's get() method to generate an `SSLContext` object.
 
-// If your project has limitations, please list them. Otherwise remove this section.
+See https://github.com/teragrep/ssl_01/[SSL_01] for more information
 
-== How to [compile/use/implement]
+=== Alternatively:
+
+- Add a dependency to this component to your projects pom.xml:
+----
+<dependency>
+  <groupId>com.teragrep</groupId>
+  <artifactId>ats_01</artifactId>
+  <version>${ats_01.version}</version>
+</dependency>
+----
+- Instantiate `AzureSSLContextProvider` normally via constructor.
+- Use the object's get() method to generate an `SSLContext` object
+
 
 // add instructions how people can start to use your project
 
@@ -29,7 +51,7 @@ See the official documentation on https://docs.teragrep.com[docs.teragrep.com].
 
 // Change the repository name in the issues link to match with your project's name
 
-You can involve yourself with our project by https://github.com/teragrep/repo-template/issues/new/choose[opening an issue] or submitting a pull request.
+You can involve yourself with our project by https://github.com/teragrep/ats_01/issues/new/choose[opening an issue] or submitting a pull request.
 
 Contribution requirements:
 
